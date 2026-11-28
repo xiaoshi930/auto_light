@@ -141,7 +141,7 @@ async def _create_automation(hass: HomeAssistant, entry: ConfigEntry):
                     _LOGGER.info(f"无法将亮度状态转换为数值: {state}")
                     
                     # 检查是否包含表示暗的关键词
-                    dark_keywords = ["dark", "暗", "weak", "low", "dim", "night", "夜间", "黑"]
+                    dark_keywords = ["dark", "Dark","暗", "weak", "Weak","low", "dim", "Dim", "night", "Night", "夜间", "黑","low", "Low", ]
                     for keyword in dark_keywords:
                         if keyword.lower() in str(state).lower():
                             _LOGGER.info(f"亮度状态包含暗关键词: {keyword}")
@@ -151,7 +151,7 @@ async def _create_automation(hass: HomeAssistant, entry: ConfigEntry):
                     return False
             elif sensor_type == "motion":
                 # 扩展弱光状态列表
-                weak_light_states = ["weak", "Weak", "暗", "dark", "Dark", "dim", "Dim", "low", "Low", "night", "Night"]
+                weak_light_states = ["dark", "Dark","暗", "weak", "Weak","low", "dim", "Dim", "night", "Night", "夜间", "黑","low", "Low", ]
                 result = str(state) in weak_light_states or str(state).lower() in [s.lower() for s in weak_light_states]
                 _LOGGER.info(f"亮度状态: {state}, 弱光状态列表: {weak_light_states}, 判断结果: {result}")
                 return result
